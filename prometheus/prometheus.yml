@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s #5 giây lấy dữ liệu  lần
+
+scrape_configs:
+  - job_name: 'fastapi_cluster'
+    static_configs:
+      #Lấy dữ liệu từ cụm api qua cổng 8000
+      - targets: ['api:8000']
+

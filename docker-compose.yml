@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Cụm Backend FastAPI
+  api:
+    build: ./app
+    restart: always #Tự động hồi sinh container nếu quá tải
+    deploy: 
+      replicas: 3 # Lệnh nhân bản 3 container y hệt nhau
+
+  # Load Balancer Nginx
+  nginx:
+    image: nginx:latest
+    volumes: 
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80" #Mở cổng 80 cho người truy cập
+    depends_on:
+      - api # Đợi các container api chạy rồi nginx mới chạy
+
+  # Hệ thống thu thập log & metrics
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  # Biểu đồ giám sát trực quan
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
