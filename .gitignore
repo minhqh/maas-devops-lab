@@ -1,7 +1,18 @@
-__pycache__/
-
-.pytest_cache/
-
-.env
-
+# Môi trường ảo (Tuyệt đối không push cái này lên vì nó rất nặng và tùy thuộc vào máy)
 venv/
+env/
+.venv/
+
+# Biến môi trường & Thông tin nhạy cảm (Mật khẩu, API Key, Token)
+.env
+*.pem
+*.key
+
+# Cache của Python và Pytest (Rác hệ thống)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# File log (Tránh làm phình to repository)
+*.log

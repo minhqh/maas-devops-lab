@@ -14,7 +14,7 @@ services:
     volumes: 
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
-      - "80:80" #Mở cổng 80 cho người truy cập
+      - "8080:80" #Mở cổng 80 cho người truy cập
     depends_on:
       - api # Đợi các container api chạy rồi nginx mới chạy
 
@@ -29,6 +29,9 @@ services:
   # Biểu đồ giám sát trực quan
   grafana:
     image: grafana/grafana:latest
+    environment:
+    - GF_SECURITY_ADMIN_USER=admin
+    - GF_SECURITY_ADMIN_PASSWORD=123456
     ports:
       - "3000:3000"
     depends_on:

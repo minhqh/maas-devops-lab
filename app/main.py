@@ -1,9 +1,10 @@
 from fastapi import FastAPI, HTTPException
 import socket
-
-from pydantic import conbytes
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI(title="MaaS DevOps Lab")
+
+Instrumentator().instrument(app).expose(app)
 
 def fibonacci(n: int) -> int:
     """Thuật toán đệ quy tính Fibonacci có độ phức tạp cao nhằm tốn CPU"""
